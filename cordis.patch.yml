@@ -1,0 +1,4 @@
+- insert:
+    - id: 'dsh-skill-runner'
+      name: 'dsh-skill-runner'
+      config: {}

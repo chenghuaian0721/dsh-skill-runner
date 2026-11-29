@@ -1,0 +1,62 @@
+{
+  "name": "dsh-skill-runner",
+  "version": "0.1.0",
+  "description": "Skill Runner for DeepSeek Harness: browse every installed skill by category and run it in one click — the panel actually submits the task to the current session, not just fills the composer.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "skill-runner",
+    "skill-launcher",
+    "agent",
+    "panel"
+  ],
+  "license": "MIT",
+  "author": "GREEN",
+  "type": "module",
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "doctor": "dsh-plugin doctor .",
+    "prepublishOnly": "node --check client.js && node --check index.js"
+  },
+  "devDependencies": {
+    "dsh-plugin-toolkit": "^0.23.1",
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

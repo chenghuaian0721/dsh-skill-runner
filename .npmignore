@@ -1,0 +1,5 @@
+test/
+.github/
+*.bak
+*.bak-*
+node_modules/
