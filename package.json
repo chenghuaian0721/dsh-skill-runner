@@ -1,7 +1,7 @@
 {
   "name": "dsh-skill-runner",
   "version": "0.1.0",
-  "description": "Skill Runner for DeepSeek Harness: browse every installed skill by category and run it in one click — the panel actually submits the task to the current session, not just fills the composer.",
+  "description": "DeepSeek Harness 的技能启动面板：70 个技能按四类分组，带搜索与中文说明，点卡片经 agent.followup 直接投递到当前会话 —— 不是只填进输入框，是真的发出去。",
   "keywords": [
     "dsh-plugin",
     "dsh",
@@ -9,8 +9,11 @@
     "skill",
     "skill-runner",
     "skill-launcher",
+    "skill-panel",
     "agent",
-    "panel"
+    "panel",
+    "workflow",
+    "one-click"
   ],
   "license": "MIT",
   "author": "GREEN",
