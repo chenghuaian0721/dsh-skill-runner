@@ -132,9 +132,14 @@ window.__ModuleLoader__.load({
       box: { display: 'flex', flexDirection: 'column', gap: 6, flex: 'none', padding: '9px 11px', borderRadius: 7, background: 'var(--dsw-alias-bg-layer-2, #1a1d22)' },
     };
 
+    function safeGet(ctx, name) {
+      if (!ctx || typeof ctx.get !== 'function') return undefined;
+      try { return ctx.get(name); } catch (e) { return undefined; }
+    }
+
     function findSessionId(ctx) {
       try {
-        const sessions = ctx.get('sessions');
+        const sessions = safeGet(ctx, 'sessions');
         const snap = (store) => (store && typeof store.getSnapshot === 'function' ? store.getSnapshot() : undefined);
         try {
           const listSnap = snap(sessions && sessions.list);
@@ -184,7 +189,7 @@ window.__ModuleLoader__.load({
           let alive = true;
           (async () => {
             try {
-              const remote = ctx.get('remote.skillsViewer');
+              const remote = safeGet(ctx, 'remote.skillsViewer');
               if (!remote || typeof remote.list !== 'function') {
                 if (alive) { setAll([]); setErr('技能服务未就绪：需要先加载 dsh-skill-mcp-panel 插件'); }
                 return;
@@ -223,7 +228,7 @@ window.__ModuleLoader__.load({
         const run = async () => {
           if (picked === null) return;
           setNote('');
-          const remote = ctx.get('remote.commands');
+          const remote = safeGet(ctx, 'remote.commands');
           if (!remote || typeof remote.execute !== 'function') { setNote('命令服务未就绪'); return; }
           const sessionId = findSessionId(ctx);
           if (sessionId === undefined) { setNote(COPY.en.noSession); return; }
