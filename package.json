@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-runner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Skill Runner for DeepSeek Harness: browse every installed skill by category and run it in one click — the panel actually submits the task to the current session, not just fills the composer.",
   "keywords": [
     "dsh-plugin",
