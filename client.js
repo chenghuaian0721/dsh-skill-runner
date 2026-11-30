@@ -101,12 +101,16 @@ window.__ModuleLoader__.load({
     };
 
     const CATS = [
-      { label: '安全狩猎', re: /^hunt-|^bb-|^bug-bounty|^recon-|^web2-|^offensive-|^osint-|^supply-chain|^apk-redteam|^security-|^redteam-|^evidence-|^triage-validation|^report-writing/ },
-      { label: '工程流程', re: /^grill|^to-|^implement|^wayfinder|^ask-matt|^chief-of-staff|^loop-me|^software-factory|^handoff|^claude-handoff|^retro|^triage$|^wait-what|^improve-codebase|^setup-/ },
-      { label: '代码开发', re: /^code-review|^codebase-design|^domain-modeling|^tdd|^diagnosing-bugs|^migrate-to|^git-guardrails|^pr$|^research|^prototype|^wizard|^scaffold-exercises/ },
-      { label: '写作教学', re: /^writing-|^teach|^grilling$/ },
+      { label: '安全狩猎', color: '#f85149', re: /^hunt-|^bb-|^bug-bounty|^recon-|^web2-|^offensive-|^osint-|^supply-chain|^apk-redteam|^security-|^redteam-|^evidence-|^triage-validation|^report-writing|^openclaw-security/ },
+      { label: '工程流程', color: '#58a6ff', re: /^grill|^to-|^implement|^wayfinder|^ask-matt|^chief-of-staff|^loop-me|^software-factory|^handoff|^claude-handoff|^retro|^triage$|^wait-what|^improve-codebase|^setup-/ },
+      { label: '代码开发', color: '#3fb950', re: /^code-review|^codebase-design|^domain-modeling|^tdd|^diagnosing-bugs|^migrate-to|^git-guardrails|^pr$|^prototype$|^wizard|^scaffold-exercises/ },
+      { label: '写作表达', color: '#bc8cff', re: /^writing-|^teach|^chinese-official/ },
+      { label: '检索研究', color: '#39c5cf', re: /^easy-search|^research$/ },
     ];
-    const catOf = (n) => (CATS.find((c) => c.re.test(String(n))) ?? { label: '其他' }).label;
+    const CAT_OTHER = { label: '其他', color: '#8b949e' };
+    const catOf = (n) => (CATS.find((c) => c.re.test(String(n))) ?? CAT_OTHER).label;
+    const CAT_COLOR = new Map(CATS.concat([CAT_OTHER]).map((c) => [c.label, c.color]));
+    const catColor = (label) => CAT_COLOR.get(label) || CAT_OTHER.color;
 
     const S = {
       wrap: { height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 10, padding: '14px 16px', background: 'var(--dsw-alias-bg-base, #14161a)', color: 'var(--dsw-alias-label-primary, #e6e6e6)', fontSize: 13, boxSizing: 'border-box' },
@@ -115,8 +119,9 @@ window.__ModuleLoader__.load({
       hint: { fontSize: 12, opacity: 0.55 },
       input: { width: '100%', padding: '7px 11px', borderRadius: 6, border: '1px solid var(--dsw-alias-border-l1, #3a3d45)', background: 'var(--dsw-alias-bg-layer-2, #1a1d22)', color: 'inherit', fontSize: 12.5, outline: 'none', boxSizing: 'border-box' },
       list: { flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 2 },
-      cat: { fontSize: 11.5, opacity: 0.5, margin: '10px 0 4px', letterSpacing: 0.4 },
-      card: { display: 'flex', flexDirection: 'column', gap: 1, padding: '6px 10px', borderRadius: 6, cursor: 'pointer', border: '1px solid transparent' },
+      cat: { fontSize: 11.5, margin: '10px 0 4px', letterSpacing: 0.4, display: 'flex', alignItems: 'center', gap: 6 },
+      catDot: { width: 6, height: 6, borderRadius: 3, flex: 'none' },
+      card: { display: 'flex', flexDirection: 'column', gap: 1, padding: '6px 10px', borderRadius: 6, cursor: 'pointer', border: '1px solid transparent', borderLeft: '2px solid transparent' },
       name: { fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 12.5, color: 'var(--dsw-alias-brand-primary, #7ee787)' },
       nameManual: { fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 12.5, color: 'var(--dsw-alias-brand-primary, #58a6ff)' },
       desc: { fontSize: 11.5, lineHeight: 1.45, opacity: 0.7 },
@@ -264,11 +269,16 @@ window.__ModuleLoader__.load({
           if (all !== null && all.length > 0 && grouped.length === 0) body.push(h('div', { key: 'empty', style: S.note }, COPY.en.empty));
 
           for (const [label, items] of grouped) {
-            body.push(h('div', { key: label + '-cat', style: S.cat }, label + ' · ' + items.length));
+            const cc = catColor(label);
+            body.push(h('div', { key: label + '-cat', style: S.cat },
+              h('span', { style: Object.assign({}, S.catDot, { background: cc }) }),
+              h('span', { style: { color: cc, fontWeight: 600 } }, label),
+              h('span', { style: { opacity: 0.45 } }, '· ' + items.length)));
             for (const s of items) {
               body.push(h('div', {
                 key: s.name,
-                style: picked === s.name ? Object.assign({}, S.card, { background: 'var(--dsw-alias-bg-layer-2, #1e2127)' }) : S.card,
+                style: Object.assign({}, S.card, { borderLeft: '2px solid ' + cc },
+                  picked === s.name ? { background: 'var(--dsw-alias-bg-layer-2, #1e2127)' } : {}),
                 onClick: () => { setPicked(s.name); setNote(''); },
                 onMouseEnter: (e) => { e.currentTarget.style.background = 'var(--dsw-alias-bg-layer-2, #1e2127)'; },
                 onMouseLeave: (e) => { if (picked !== s.name) e.currentTarget.style.background = 'transparent'; },
