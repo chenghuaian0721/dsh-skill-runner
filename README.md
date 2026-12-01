@@ -2,7 +2,7 @@
 
 > **一键把技能跑起来。** 浏览全部已装技能、按分类分组、点一下就投递到当前会话 —— 不是只把指令填进输入框。
 
-![status](https://img.shields.io/badge/DSH->=0.2.2--rc.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/dsh-skill-runner)
+![status](https://img.shields.io/badge/DSH->=0.2.2--rc.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/dsh-skill-runner) ![downloads](https://img.shields.io/npm/dm/dsh-skill-runner) ![stars](https://img.shields.io/github/stars/chenghuaian0721/dsh-skill-runner) ![release](https://img.shields.io/github/v/release/chenghuaian0721/dsh-skill-runner)
 
 [English](README.en.md) · 简体中文
 

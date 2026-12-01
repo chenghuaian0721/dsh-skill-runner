@@ -2,6 +2,8 @@
 
 > **Run a skill in one click.** Browse every installed skill, grouped by category — clicking a card actually *submits* the task to the current session, not just fills the composer.
 
+![status](https://img.shields.io/badge/DSH->=0.2.2--rc.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/dsh-skill-runner) ![downloads](https://img.shields.io/npm/dm/dsh-skill-runner) ![stars](https://img.shields.io/github/stars/chenghuaian0721/dsh-skill-runner) ![release](https://img.shields.io/github/v/release/chenghuaian0721/dsh-skill-runner)
+
 [简体中文](README.md) · English
 
 ## How it differs from `dsh-skill-launcher`
