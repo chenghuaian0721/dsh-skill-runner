@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-runner",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Skill Runner for DeepSeek Harness: browse every installed skill by category and run it in one click — the panel actually submits the task to the current session, not just fills the composer.",
   "keywords": [
     "dsh-plugin",
@@ -58,5 +58,13 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenghuaian0721/dsh-skill-runner.git"
+  },
+  "homepage": "https://github.com/chenghuaian0721/dsh-skill-runner#readme",
+  "bugs": {
+    "url": "https://github.com/chenghuaian0721/dsh-skill-runner/issues"
   }
 }
